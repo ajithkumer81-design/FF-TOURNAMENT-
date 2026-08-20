@@ -463,9 +463,26 @@
         document.getElementById("success").style.display = "none";
       }, 4000);
 
-    });
+    }); search 🔎 
 
 </script>
 
-</body>
-</html>
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = "https://vndhbkzvjzqpmztjafti.supabase.co";
+const supabaseKey = "APNI_SUPABASE_PUBLISHABLE_KEY_YAHAN_DALO";
+
+export const supabase = createClient(
+  supabaseUrl,
+  supabaseKey
+);npm install @supabase/supabase-jsimport { supabase } from "./supabase";
+
+const { data, error } = await supabase
+  .from("registrations")
+  .select("*");
+
+console.log(data);
+
+if (error) {
+  console.error("Supabase Error:", error);
+}
